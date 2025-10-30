@@ -3,273 +3,279 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tic Tac Toe</title>
-
+  <title>Smart To-Do App</title>
   <style>
     * {
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-      user-select: none;
-    }
-
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-      background-size: 400% 400%;
-      animation: gradientMove 12s ease infinite;
-    }
-
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .container {
-      text-align: center;
-      color: white;
-      backdrop-filter: blur(15px);
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 30px;
-      box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
-      transition: transform 0.3s ease;
-    }
-
-    .container:hover {
-      transform: scale(1.02);
-    }
-
-    h1 {
-      margin-bottom: 20px;
-      font-size: 2.8rem;
-      letter-spacing: 2px;
-      text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
-    }
-
-    .mode-select {
-      margin-bottom: 20px;
-    }
-
-    .mode-btn {
-      background: rgba(255, 255, 255, 0.9);
-      color: #222;
-      border: none;
-      padding: 10px 20px;
-      font-size: 1rem;
-      border-radius: 8px;
-      margin: 5px;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-    }
-
-    .mode-btn:hover {
-      background: #fff;
-      transform: scale(1.1);
-    }
-
-    .board {
-      display: grid;
-      grid-template-columns: repeat(3, 110px);
-      grid-gap: 12px;
-      justify-content: center;
-      margin: 25px auto;
-    }
-
-    .cell {
-      width: 110px;
-      height: 110px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.8rem;
-      color: #fff;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.1);
-    }
-
-    .cell:hover {
-      background: rgba(255, 255, 255, 0.3);
-      transform: scale(1.05);
-    }
-
-    .status {
-      font-size: 1.3rem;
-      margin-top: 10px;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
-    }
-
-    .reset-btn {
-      margin-top: 20px;
-      padding: 12px 30px;
-      background: #ff4757;
-      color: white;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 1.1rem;
-      transition: background 0.2s, transform 0.2s;
-      box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
-    }
-
-    .reset-btn:hover {
-      background: #e84118;
-      transform: scale(1.05);
-    }
-
-    .winner {
-      background: linear-gradient(145deg, #00b894, #55efc4) !important;
-      color: white;
-      box-shadow: 0 0 25px rgba(0, 255, 150, 0.6);
-    }
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #03c8ff;
+  color: #333;
+}
+.app-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+header {
+  background: #4a90e2;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.new-list {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  font-style: italic;
+}
+.new-list input {
+  width: 60%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px 0 0 8px;
+}
+.new-list button {
+  padding: 10px 20px;
+  border: none;
+  background: #357abd;
+  color: white;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+}
+main {
+  display: flex;
+  min-height: 500px;
+}
+aside {
+  width: 30%;
+  background: #f0f4fa;
+  padding: 20px;
+  border-right: 1px solid #ddd;
+}
+aside ul {
+  list-style: none;
+  margin-top: 10px;
+}
+aside li {
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+aside li.active {
+  background: #d8e7fa;
+  font-weight: bold;
+}
+.task-section {
+  flex: 1;
+  padding: 20px;
+}
+.new-task {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.new-task input[type="text"] {
+  flex: 2;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.new-task input[type="datetime-local"] {
+  flex: 1.2;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.new-task button {
+  background: #4a90e2;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+ul#tasks {
+  list-style: none;
+}
+.task {
+  background: #f8faff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.task.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.task .info {
+  flex: 1;
+}
+.task small {
+  color: #666;
+  font-size: 0.8em;
+}
+.task button {
+  margin-left: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #4a90e2;
+  font-size: 1em;
+}
+.head{
+  font-style: italic;
+}
+.input{
+  font-style: italic;
+}
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Tic Tac Toe</h1>
-
-    <div class="mode-select">
-      <button id="twoPlayerBtn" class="mode-btn">👥 Two Player</button>
-      <button id="vsComputerBtn" class="mode-btn">🤖 Vs Computer</button>
-    </div>
-
-    <div id="gameBoard" class="board">
-      <div class="cell" data-index="0"></div>
-      <div class="cell" data-index="1"></div>
-      <div class="cell" data-index="2"></div>
-      <div class="cell" data-index="3"></div>
-      <div class="cell" data-index="4"></div>
-      <div class="cell" data-index="5"></div>
-      <div class="cell" data-index="6"></div>
-      <div class="cell" data-index="7"></div>
-      <div class="cell" data-index="8"></div>
-    </div>
-
-    <div id="status" class="status">Select a mode to start the game!</div>
-    <button id="resetBtn" class="reset-btn">🔁 Reset Game</button>
+  <div class="app-container">
+    <header>
+      <h1 class="head">📝 Smart To-Do App</h1>
+      <div class="new-list">
+        <input type="text" id="listInput" placeholder="New list name..." class="input"/>
+        <button id="addListBtn">Add List</button>
+      </div>
+    </header>
+    <main>
+      <aside id="listsContainer">
+        <h2 class="head">Your Lists</h2>
+        <ul id="lists"></ul>
+      </aside>
+      <section class="task-section">
+        <h2 id="listTitle">Select a List</h2>
+        <div class="new-task">
+          <input type="text" id="taskInput" placeholder="New task..." class="input"/>
+          <input type="datetime-local" id="dueDateInput" />
+          <button id="addTaskBtn">Add Task</button>
+        </div>
+        <ul id="tasks"></ul>
+      </section>
+    </main>
   </div>
-
   <script>
-    const cells = document.querySelectorAll(".cell");
-    const statusText = document.getElementById("status");
-    const resetBtn = document.getElementById("resetBtn");
-    const twoPlayerBtn = document.getElementById("twoPlayerBtn");
-    const vsComputerBtn = document.getElementById("vsComputerBtn");
+    const addListBtn = document.getElementById("addListBtn");
+const listInput = document.getElementById("listInput");
+const listsContainer = document.getElementById("lists");
+const addTaskBtn = document.getElementById("addTaskBtn");
+const taskInput = document.getElementById("taskInput");
+const dueDateInput = document.getElementById("dueDateInput");
+const tasksContainer = document.getElementById("tasks");
+const listTitle = document.getElementById("listTitle");
 
-    let currentPlayer = "X";
-    let board = ["", "", "", "", "", "", "", "", ""];
-    let running = false;
-    let vsComputer = false;
+let data = JSON.parse(localStorage.getItem("todoData")) || { lists: {}, currentList: null };
 
-    const winPatterns = [
-      [0, 1, 2],
-      [3, 4, 5],
-      [6, 7, 8],
-      [0, 3, 6],
-      [1, 4, 7],
-      [2, 5, 8],
-      [0, 4, 8],
-      [2, 4, 6],
-    ];
+function saveData() {
+  localStorage.setItem("todoData", JSON.stringify(data));
+}
 
-    function startGame(mode) {
-      vsComputer = mode === "computer";
-      board.fill("");
-      cells.forEach(cell => {
-        cell.textContent = "";
-        cell.classList.remove("winner");
-      });
-      currentPlayer = "X";
-      running = true;
-      statusText.textContent = vsComputer
-        ? "Player (X) vs Computer (O) — Your move!"
-        : "Two Player Mode — Player X starts!";
-    }
+function renderLists() {
+  listsContainer.innerHTML = "";
+  Object.keys(data.lists).forEach((listName) => {
+    const li = document.createElement("li");
+    li.textContent = listName;
+    if (listName === data.currentList) li.classList.add("active");
+    li.onclick = () => {
+      data.currentList = listName;
+      saveData();
+      renderLists();
+      renderTasks();
+    };
+    listsContainer.appendChild(li);
+  });
+}
 
-    function cellClicked() {
-      const index = this.dataset.index;
-      if (board[index] !== "" || !running) return;
+function renderTasks() {
+  tasksContainer.innerHTML = "";
+  if (!data.currentList) {
+    listTitle.textContent = "Select a List";
+    return;
+  }
 
-      board[index] = currentPlayer;
-      this.textContent = currentPlayer;
+  listTitle.textContent = data.currentList;
+  const tasks = data.lists[data.currentList];
+  tasks.forEach((task, index) => {
+    const li = document.createElement("li");
+    li.className = "task" + (task.completed ? " completed" : "");
 
-      if (checkWinner()) return;
+    li.innerHTML = `
+      <div class="info">
+        <strong>${task.text}</strong><br>
+        <small>Due: ${task.dueDate ? new Date(task.dueDate).toLocaleString() : "No due date"}</small>
+      </div>
+      <div class="actions">
+        <button onclick="toggleComplete(${index})">${task.completed ? "⟳" : "✓"}</button>
+        <button onclick="editTask(${index})">✎</button>
+        <button onclick="deleteTask(${index})">🗑️</button>
+      </div>
+    `;
+    tasksContainer.appendChild(li);
+  });
+}
 
-      currentPlayer = currentPlayer === "X" ? "O" : "X";
-      updateStatus();
+function toggleComplete(index) {
+  const tasks = data.lists[data.currentList];
+  tasks[index].completed = !tasks[index].completed;
+  saveData();
+  renderTasks();
+}
 
-      if (vsComputer && currentPlayer === "O" && running) {
-        setTimeout(computerMove, 500);
-      }
-    }
+function editTask(index) {
+  const task = data.lists[data.currentList][index];
+  const newText = prompt("Edit task:", task.text);
+  if (newText !== null && newText.trim() !== "") {
+    task.text = newText.trim();
+    saveData();
+    renderTasks();
+  }
+}
 
-    function computerMove() {
-      const emptyCells = board
-        .map((val, i) => (val === "" ? i : null))
-        .filter(v => v !== null);
+function deleteTask(index) {
+  data.lists[data.currentList].splice(index, 1);
+  saveData();
+  renderTasks();
+}
 
-      if (emptyCells.length === 0) return;
-
-      const randomIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)];
-      board[randomIndex] = "O";
-      cells[randomIndex].textContent = "O";
-
-      checkWinner();
-      currentPlayer = "X";
-      updateStatus();
-    }
-
-    function checkWinner() {
-      let roundWon = false;
-
-      for (const condition of winPatterns) {
-        const [a, b, c] = condition;
-        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-          cells[a].classList.add("winner");
-          cells[b].classList.add("winner");
-          cells[c].classList.add("winner");
-          roundWon = true;
-          break;
-        }
-      }
-
-      if (roundWon) {
-        statusText.textContent = `${currentPlayer} Wins! 🎉`;
-        running = false;
-        return true;
-      }
-
-      if (!board.includes("")) {
-        statusText.textContent = "It's a Draw! 😐";
-        running = false;
-        return true;
-      }
-
-      return false;
-    }
-
-    function updateStatus() {
-      if (running) {
-        statusText.textContent = `Player ${currentPlayer}'s Turn`;
-      }
-    }
-
-    function resetGame() {
-      startGame(vsComputer ? "computer" : "player");
-    }
-
-    cells.forEach(cell => cell.addEventListener("click", cellClicked));
-    resetBtn.addEventListener("click", resetGame);
-    twoPlayerBtn.addEventListener("click", () => startGame("player"));
-    vsComputerBtn.addEventListener("click", () => startGame("computer"));
+addListBtn.onclick = () => {
+  const listName = listInput.value.trim();
+  if (listName && !data.lists[listName]) {
+    data.lists[listName] = [];
+    data.currentList = listName;
+    listInput.value = "";
+    saveData();
+    renderLists();
+    renderTasks();
+  }
+};
+addTaskBtn.onclick = () => {
+  if (!data.currentList) return alert("Please select a list first!");
+  const text = taskInput.value.trim();
+  if (!text) return;
+  const dueDate = dueDateInput.value;
+  data.lists[data.currentList].push({ text, dueDate, completed: false });
+  taskInput.value = "";
+  dueDateInput.value = "";
+  saveData();
+  renderTasks();
+};
+renderLists();
+renderTasks();
   </script>
 </body>
 </html>
